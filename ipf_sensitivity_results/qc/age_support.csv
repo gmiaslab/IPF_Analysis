@@ -1,0 +1,13 @@
+"GEO","Sex","healthy_donors","ipf_donors","healthy_age_min","healthy_age_max","ipf_age_min","ipf_age_max","healthy_unique_ages","ipf_unique_ages","overlap_lower","overlap_upper","nonzero_overlap","healthy_donors_in_overlap","ipf_donors_in_overlap"
+"All_studies","female",13,11,26,67,53,71,12,10,53,67,TRUE,3,8
+"All_studies","male",23,42,28,72,41,73,17,24,41,72,TRUE,19,41
+"GSE138239","female",3,3,26,45,53,68,3,3,NA,NA,FALSE,0,0
+"GSE138239","male",1,8,37,37,52,68,1,7,NA,NA,FALSE,0,0
+"GSE184316","female",2,0,37,51,NA,NA,2,0,NA,NA,FALSE,0,0
+"GSE184316","male",4,10,53,72,51,65,4,7,53,65,TRUE,2,6
+"GSE199949","female",1,0,26,26,NA,NA,1,0,NA,NA,FALSE,0,0
+"GSE199949","male",7,8,35,59,41,71,6,7,41,59,TRUE,6,3
+"GSE213001","female",6,7,28,67,56,71,6,7,56,67,TRUE,3,5
+"GSE213001","male",7,13,28,69,43,73,7,12,43,69,TRUE,3,11
+"GSE73189","female",1,1,48,48,65,65,1,1,NA,NA,FALSE,0,0
+"GSE73189","male",4,3,52,66,51,64,4,3,52,64,TRUE,3,2

@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "feature_inputs": {
+    "sha256": {
+      "combined_metadata.csv": "bf91606f85910d6f480970e6850b2e5f9ee5703aceb14f4308147e6a601b6cdf",
+      "combined_study_matrix.csv": "31fd58c0aaa090014ab8d7119036f56adfb383252e5c9f5988e1ca4345a68722",
+      "ensembl_to_gene.csv": "14d1d734265e949b5c212e1a412789705bc57db41190e2ca1d88c86491796b18",
+      "ipf_analysis_results/qc/analysis_metadata_used.csv": "7c670141c32040f215f0b80a68dcc0a55292be48b79a4f1ab3ec75ef91fc1b9f",
+      "ipf_sensitivity_analysis.R": "3340614ccc8a232d6f6c86ece247579b00266ae709d407e24cd0fa361d83268b"
+    },
+    "max_genes": 50
+  },
+  "principal_result": "inner_selected",
+  "candidate_gene_counts": [
+    10,
+    25,
+    50
+  ],
+  "C_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "l1_ratio_grid": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "selection_metric": "mean_inner_study_balanced_accuracy",
+  "tie_breaking": "fewer_genes_then_lower_C_then_lower_l1_ratio; scores rounded to 12 decimals",
+  "feature_model": "0 + Group + GEO + LibraryLayout + shared_linear_age; donor blocking",
+  "feature_contrast": "equal_sex_disease_average",
+  "FDR_cutoff": 0.05,
+  "absolute_logFC_cutoff": 1,
+  "fewer_DE_genes_rule": "use all eligible genes without padding",
+  "zero_DE_genes_rule": "class-balanced intercept-only probability 0.5",
+  "expression": "sum specimen counts per donor; log2(CPM + 0.5) over all count-matrix genes",
+  "standardization": "fit on training donors only",
+  "class_weight": "balanced",
+  "solver": "saga",
+  "max_iter_budgets": [
+    50000,
+    200000
+  ],
+  "tolerance": 0.0001,
+  "random_state": 0,
+  "decision_threshold": 0.5,
+  "donors": 89,
+  "samples": 221,
+  "intervals": "conditional exact binomial 95%; BA averages 97.5% sensitivity/specificity component bounds",
+  "macro_uncertainty": "between-study sample SD"
+}

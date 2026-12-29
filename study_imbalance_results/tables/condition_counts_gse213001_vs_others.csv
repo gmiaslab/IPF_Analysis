@@ -1,3 +1,5 @@
-Set,Healthy,IPF
-GSE213001,39,62
-Other studies,49,73
+unit_type,Set,n_units,Healthy,IPF
+donor,GSE213001,33,13,20
+donor,Other studies,56,23,33
+specimen,GSE213001,101,39,62
+specimen,Other studies,120,49,71

@@ -21,19 +21,21 @@ sig_set <- function(path) {
 }
 
 sets <- list(
-  Baseline = sig_set(file.path(results_dir, "tables", "de_disease_average.csv")),
+  Primary = sig_set(file.path(results_dir, "tables", "de_disease_average.csv")),
   No_age = sig_set(file.path(sens_dir, "tables", "de_disease_average_no_age.csv")),
-  Exclude_GSE184316 = sig_set(file.path(sens_dir, "tables", "de_disease_average_exclude_GSE184316.csv")),
-  Leave_out_GSE213001 = sig_set(file.path(sens_dir, "tables", "de_disease_average_leave_out_GSE213001.csv"))
+  Omit_GSE184316 = sig_set(file.path(sens_dir, "tables", "de_disease_average_leave_out_GSE184316.csv")),
+  Omit_GSE213001 = sig_set(file.path(sens_dir, "tables", "de_disease_average_leave_out_GSE213001.csv"))
 )
 
-membership <- fromList(sets)
-write.csv(membership, file.path(tables_dir, "disease_average_overlap_upset_membership.csv"), row.names = FALSE)
+gene_ids <- unique(unlist(sets, use.names = FALSE))
+membership <- as.data.frame(lapply(sets, function(x) as.integer(gene_ids %in% x)))
+write.csv(cbind(gene_id = gene_ids, membership),
+          file.path(tables_dir, "disease_average_overlap_upset_membership.csv"), row.names = FALSE)
 
 pdf(file.path(figures_dir, "upset_disease_average_sensitivity.pdf"), width = 10.6, height = 7.1, useDingbats = FALSE)
-upset(
+plot <- upset(
   membership,
-  sets = c("Baseline", "No_age", "Exclude_GSE184316", "Leave_out_GSE213001"),
+  sets = c("Primary", "No_age", "Omit_GSE184316", "Omit_GSE213001"),
   order.by = c("freq", "degree"),
   keep.order = TRUE,
   sets.bar.color = c("#4D4D4D", "#D55E00", "#009E73", "#0072B2"),
@@ -43,4 +45,5 @@ upset(
   sets.x.label = "Genes in each set",
   text.scale = 1.3
 )
-dev.off()
+print(plot, newpage = FALSE)
+invisible(dev.off())

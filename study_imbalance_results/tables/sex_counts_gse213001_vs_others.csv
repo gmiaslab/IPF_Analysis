@@ -1,3 +1,5 @@
-Set,female,male
-GSE213001,39,62
-Other studies,19,103
+unit_type,Set,n_units,female,male
+donor,GSE213001,33,13,20
+donor,Other studies,56,11,45
+specimen,GSE213001,101,39,62
+specimen,Other studies,120,18,102

@@ -1,3 +1,5 @@
-Set,n_samples,n_subjects,n_repeated_subjects,n_repeated_subject_samples,n_healthy,n_ipf,n_female,n_male,n_healthy_female,n_healthy_male,n_ipf_female,n_ipf_male,age_mean,age_sd,age_median,age_min,age_max
-Other studies,122,74,16,64,49,73,19,103,14,35,5,68,56.23,10.08,58.0,26.0,72.0
-GSE213001,101,101,0,0,39,62,39,62,17,22,22,40,55.54,12.62,60.0,28.0,73.0
+unit_type,Set,n_units,n_samples,n_donors,unit_fraction_of_cohort,n_repeated_donors,n_samples_from_repeated_donors,samples_per_donor_mean,samples_per_donor_median,samples_per_donor_min,samples_per_donor_max,n_healthy,n_ipf,n_female,n_male,age_mean,age_sd,age_median,age_min,age_max,n_healthy_female,n_healthy_male,n_ipf_female,n_ipf_male
+donor,GSE213001,33,101,33,0.3707865168539326,31,99,3.0606060606060606,4.0,1,5,13,20,13,20,56.81818181818182,12.706923667469994,61.0,28.0,73.0,6,7,7,13
+donor,Other studies,56,120,56,0.6292134831460674,32,96,2.142857142857143,2.0,1,4,23,33,11,45,55.75,10.747092630102339,58.0,26.0,72.0,7,16,4,29
+specimen,GSE213001,101,101,33,0.45701357466063347,31,99,3.0606060606060606,4.0,1,5,39,62,39,62,55.54455445544554,12.616278970025391,60.0,28.0,73.0,17,22,22,40
+specimen,Other studies,120,120,56,0.5429864253393665,32,96,2.142857142857143,2.0,1,4,49,71,18,102,56.0,10.00839983348441,58.0,26.0,72.0,14,35,4,67

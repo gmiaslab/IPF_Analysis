@@ -1,3 +1,5 @@
-Set,Healthy_female,Healthy_male,IPF_female,IPF_male
-GSE213001,17,22,22,40
-Other studies,14,35,5,68
+unit_type,Set,n_units,Healthy_female,Healthy_male,IPF_female,IPF_male
+donor,GSE213001,33,6,7,7,13
+donor,Other studies,56,7,16,4,29
+specimen,GSE213001,101,17,22,22,40
+specimen,Other studies,120,14,35,4,67

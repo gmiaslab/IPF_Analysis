@@ -1,6 +1,12 @@
 "metric","value"
-"samples_total",223
+"samples_total",221
 "genes_input",78691
-"genes_after_filter",20310
-"subjects",175
-"repeated_subjects",16
+"genes_after_filter",20298
+"donors",89
+"repeated_donors",63
+"design_columns",13
+"design_rank",13
+"residual_df",208
+"design_condition_number",40.3334320404799
+"age_center_years",55.7918552036199
+"age_scale_years",11.2509444733576

@@ -1,36 +1,38 @@
 # Software Versions
 
-Updated: 2026-06-10
-This file documents the software environment used in the analysis outputs. The versions are recorded run-time versions for the current outputs.
+Software versions used to generate the results in this release.
 
 ## Core environment
 
-- R: `R version 4.4.2 (2024-10-31)`
-- Python: `Python 3.13.5`
+- R: `4.6.0`.
+- Python: `3.13.5`.
+- MSigDB: `2026.1.Hs` (KEGG collection: `CP:KEGG_LEGACY`).
 
-## R packages used in `ipf_integrative_analysis.R`
+## R packages
 
 | Package | Version |
 |---|---:|
-| `clusterProfiler` | `4.14.4` |
-| `edgeR` | `4.4.1` |
-| `fgsea` | `1.32.0` |
-| `ggplot2` | `3.5.1` |
-| `ggrepel` | `0.9.6` |
-| `limma` | `3.62.1` |
+| `AnnotationDbi` | `1.74.0` |
+| `BiocParallel` | `1.46.0` |
+| `clusterProfiler` | `4.20.0` |
+| `edgeR` | `4.10.0` |
+| `fgsea` | `1.38.0` |
+| `ggraph` | `2.2.2` |
+| `ggplot2` | `4.0.3` |
+| `ggrepel` | `0.9.8` |
+| `igraph` | `2.3.1` |
+| `limma` | `3.68.2` |
 | `msigdbr` | `26.1.0` |
-| `org.Hs.eg.db` | `3.20.0` |
-| `pheatmap` | `1.0.12` |
+| `org.Hs.eg.db` | `3.23.1` |
+| `pheatmap` | `1.0.13` |
+| `scales` | `1.4.0` |
+| `statmod` | `1.5.2` |
+| `tidygraph` | `1.3.1` |
+| `UpSetR` | `1.4.1` |
 
-## Additional R packages required by helper scripts
+`grid` is included with R.
 
-| Script | Required packages |
-|---|---|
-| `make_sensitivity_figure.R` | `ggplot2`, `grid` |
-| `make_overlap_upset.R` | `UpSetR` |
-| `make_network_figure.R` | `igraph`, `tidygraph`, `ggraph`, `ggplot2`, `scales` |
-
-## Python packages used in `ipf_classifier_analysis.py` and `study_imbalance_analysis.py`
+## Python packages
 
 | Package | Version |
 |---|---:|
@@ -38,3 +40,4 @@ This file documents the software environment used in the analysis outputs. The v
 | `numpy` | `2.3.4` |
 | `pandas` | `2.3.3` |
 | `scikit-learn` | `1.7.2` |
+| `scipy` | `1.16.2` |

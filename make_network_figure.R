@@ -28,7 +28,19 @@ de_tbl <- read.csv("ipf_analysis_results/tables/de_disease_average.csv", strings
 
 edge_keep <- edges[order(-abs(edges$delta_cor), -edges$max_abs_cor), , drop = FALSE]
 edge_keep <- head(edge_keep, 24)
-edge_keep$edge_group <- ifelse(edge_keep$delta_cor > 0, "Stronger in IPF", "Stronger in Healthy")
+if (nrow(edge_keep) == 0) {
+  for (name in c("network_differential_coexpression_graph.pdf", "network_differential_coexpression_graph_logfc.pdf")) {
+    path <- file.path("ipf_analysis_results", "figures", name)
+    if (file.exists(path)) unlink(path)
+  }
+  message("No edges met the differential-correlation criteria. No network graph was generated.")
+  quit(save = "no", status = 0)
+}
+edge_keep$edge_group <- ifelse(
+  edge_keep$cor_ipf * edge_keep$cor_healthy < 0, "Sign change",
+  ifelse(abs(edge_keep$cor_ipf) > abs(edge_keep$cor_healthy),
+         "Higher |rho| in IPF", "Higher |rho| in Healthy")
+)
 edge_keep$weight_abs <- abs(edge_keep$delta_cor)
 
 node_ids <- unique(c(edge_keep$gene1, edge_keep$gene2))
@@ -48,7 +60,9 @@ set.seed(42)
 p <- ggraph(graph_tbl, layout = "fr") +
   geom_edge_link(aes(width = weight_abs, color = edge_group), alpha = 0.8, show.legend = TRUE) +
   scale_edge_width(range = c(0.8, 2.8), guide = "none") +
-  scale_edge_color_manual(values = c("Stronger in IPF" = palette_publication$orange, "Stronger in Healthy" = palette_publication$blue)) +
+  scale_edge_color_manual(values = c("Higher |rho| in IPF" = palette_publication$orange,
+                                    "Higher |rho| in Healthy" = palette_publication$blue,
+                                    "Sign change" = palette_publication$gray)) +
   geom_node_point(aes(size = degree), color = palette_publication$navy, fill = palette_publication$cream, shape = 21, stroke = 1.1) +
   scale_size_continuous(range = c(4, 11)) +
   geom_node_text(aes(label = display_label), repel = TRUE, size = 4, color = palette_publication$gray) +
@@ -75,7 +89,9 @@ ggsave(
 p_logfc <- ggraph(graph_tbl, layout = "fr") +
   geom_edge_link(aes(width = weight_abs, color = edge_group), alpha = 0.75, show.legend = TRUE) +
   scale_edge_width(range = c(0.8, 2.8), guide = "none") +
-  scale_edge_color_manual(values = c("Stronger in IPF" = palette_publication$orange, "Stronger in Healthy" = palette_publication$blue)) +
+  scale_edge_color_manual(values = c("Higher |rho| in IPF" = palette_publication$orange,
+                                    "Higher |rho| in Healthy" = palette_publication$blue,
+                                    "Sign change" = palette_publication$gray)) +
   geom_node_point(aes(size = degree, fill = logFC), color = palette_publication$navy, shape = 21, stroke = 1.0) +
   scale_size_continuous(range = c(4, 11)) +
   scale_fill_gradient2(
